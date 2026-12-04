@@ -81,11 +81,13 @@ Each step below is documented with its reasoning in `notebooks/01_cleaning.ipynb
 |---|---|---|
 | Start | raw dataset | 371,528 rows |
 | Seller / offer type | keep only private sellers with offers ("sell" ads); 3 commercial sellers and 12 "wanted" ads removed | 15 |
-| Price | keep 100–50,000 EUR (zero and extreme prices are errors or placeholders) |
-| Registration year | keep 1950–2016 (data was crawled in 2016, so later years are impossible) |
-| Engine power | keep 20–500 PS (zero means "not specified") |
-| Duplicates | drop listings identical in all columns except crawl timestamps |
-| **Final** | | **309701 rows** |
+| Price | keep 100–50,000 EUR (zero and extreme prices are errors or placeholders) | 14,876 |
+| Registration year | keep 1950–2016 (data was crawled in 2016, so later years are impossible) | 13,997 |
+| Engine power | keep 20–500 PS (zero means "not specified") | 32,939 |
+| Duplicates | drop listings identical in all columns except crawl timestamps | 2,162 |
+| **Final** | | **307,539 rows** |
+
+Rows removed are counted with the filters applied one after another, in the order shown. In the notebook, the price, year and power filters are applied together, which removes 61,812 rows in total.
 
 Other cleaning decisions:
 
